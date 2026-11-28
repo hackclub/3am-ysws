@@ -12,7 +12,7 @@ const clean = (value: unknown, max = 500) => typeof value === "string" ? value.t
 
 export async function POST(request: Request) {
   const organizer = await getCurrentUser();
-  if (!isOrganizer(organizer)) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!organizer || !isOrganizer(organizer)) return NextResponse.json({ error: "not found" }, { status: 404 });
 
   let body: Record<string, unknown>;
   try { body = await request.json() as Record<string, unknown>; }
